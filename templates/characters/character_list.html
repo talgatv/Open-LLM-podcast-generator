@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Characters{% endblock %}
+
+{% block content %}
+<h1>Characters</h1>
+<div class="character-grid-full">
+    {% for character in characters %}
+    <div class="character-card-full">
+        <h3>{{ character.name }}</h3>
+        <p class="bio">{{ character.bio }}</p>
+        <div class="character-details">
+            <p><strong>Style:</strong> {{ character.speaking_style|truncatewords:20 }}</p>
+            <p><strong>Traits:</strong> {{ character.personality_traits|join:", " }}</p>
+        </div>
+        <span class="voice-badge">{{ character.tts_voice }}</span>
+        {% if character.is_preset %}<span class="preset-badge">Preset</span>{% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

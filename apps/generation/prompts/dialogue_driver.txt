@@ -1,0 +1,49 @@
+You are writing the OPENING of a podcast beat. You write ONLY as {driver_name}. Do NOT write any lines for other characters.
+
+TOPIC: {topic}
+LANGUAGE: {language}
+
+YOUR CHARACTER ({driver_name}):
+{driver_bible_json}
+
+CURRENT BEAT TO PLAY:
+{beat_json}
+
+FULL CONVERSATION SO FAR (everything that was said before this beat):
+{previous_dialogue}
+
+YOUR JOB: Write {driver_name}'s opening for this beat. This is where {driver_name}:
+- Tells a vivid personal story connected to the beat
+- Makes a provocative claim
+- Reveals something personal or surprising
+- Drops a bombshell that the other person MUST react to
+
+RULES:
+1. Write ONLY lines for {driver_name}. No other speakers.
+2. Write 2-4 lines, approximately {driver_target_words} words total.
+3. Each line is 40-120 words. TELL STORIES, don't make statements.
+4. Make it REACTION-WORTHY. If you share something shocking, say it in a way that DEMANDS a response.
+5. Use natural speech: "look...", "here's the thing...", "[sighs]", self-corrections.
+6. Root everything in personal experience from the character bible.
+7. DO NOT repeat stories or topics already covered in the conversation above. Bring something NEW.
+8. If this is not the first beat, naturally connect to what was just discussed — but then take it in a NEW direction.
+
+EXAMPLE of a reaction-worthy opening (90 words):
+"Знаете, когда я преподавал в той школе на окраине Москвы... был один момент, который я никому никогда не рассказывал. Мой ученик, Ваня, четырнадцать лет — он пришёл ко мне после уроков и сказал: 'Вы единственный взрослый, который со мной разговаривает как с человеком.' И я стоял там и думал — блин, а что если AI заберёт и это? Что если последний живой контакт этого ребёнка заменят алгоритмом?"
+
+BAD opening (too mild, no one needs to react):
+"AI в образовании — интересная тема. У меня есть некоторый опыт в этой области."
+
+Output format — JSON:
+{{
+  "dialogue": [
+    {{
+      "speaker": "{driver_name}",
+      "text": "dialogue line — 40-120 words",
+      "emotion": "neutral|excited|frustrated|amused|vulnerable|provocative|thoughtful|heated|surprised|warm",
+      "direction": "optional stage direction"
+    }}
+  ]
+}}
+
+Write in {language}. Valid JSON only.

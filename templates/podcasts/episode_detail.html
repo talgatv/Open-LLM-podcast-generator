@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ episode.title|default:"Podcast" }}{% endblock %}
+
+{% block content %}
+<div class="episode-detail">
+    <h1>{{ episode.title|default:episode.topic }}</h1>
+    <span class="status-badge status-{{ episode.status }}">{{ episode.get_status_display }}</span>
+
+    {% if episode.status == "generating" %}
+    <div class="generating-status" hx-get="{% url 'episode-detail' episode.pk %}" hx-trigger="every 5s" hx-select=".generating-status" hx-swap="outerHTML">
+        <div class="progress-bar large">
+            <div class="progress-fill" style="width: {{ episode.current_stage }}0%"></div>
+            <span class="progress-text">{{ episode.stage_name }} ({{ episode.progress }})</span>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if episode.status == "completed" %}
+    <div class="audio-player">
+        <h2>Listen</h2>
+        <audio controls src="{{ episode.audio_file.url }}"></audio>
+        <a href="{% url 'episode-audio' episode.pk %}" class="btn">Download MP3</a>
+    </div>
+    {% endif %}
+
+    {% if episode.status == "failed" %}
+    <div class="error-box">
+        <h3>Generation Failed</h3>
+        <p>{{ episode.error_message }}</p>
+    </div>
+    {% endif %}
+
+    {% if episode.transcript %}
+    <div class="transcript">
+        <h2>Transcript</h2>
+        <div class="transcript-content">
+            {{ episode.transcript|linebreaks }}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="episode-info">
+        <h2>Details</h2>
+        <p><strong>Topic:</strong> {{ episode.topic }}</p>
+        <p><strong>Length:</strong> {{ episode.get_target_length_display }}</p>
+        <p><strong>Language:</strong> {{ episode.language }}</p>
+        <p><strong>Characters:</strong> {{ episode.characters.all|join:", " }}</p>
+        <p><strong>Created:</strong> {{ episode.created_at|date:"d M Y H:i" }}</p>
+    </div>
+</div>
+{% endblock %}

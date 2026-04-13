@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}My Podcasts{% endblock %}
+
+{% block content %}
+<h1>My Podcasts</h1>
+<a href="{% url 'episode-create' %}" class="btn btn-primary">New Podcast</a>
+
+<div class="episode-list">
+    {% for episode in episodes %}
+    <a href="{% url 'episode-detail' episode.pk %}" class="episode-card">
+        <div class="episode-header">
+            <h3>{{ episode.title|default:episode.topic|truncatewords:10 }}</h3>
+            <span class="status-badge status-{{ episode.status }}">{{ episode.get_status_display }}</span>
+        </div>
+        <p>{{ episode.topic|truncatewords:20 }}</p>
+        <div class="episode-meta">
+            <span>{{ episode.get_target_length_display }}</span>
+            <span>{{ episode.language }}</span>
+            <span>{{ episode.created_at|date:"d M Y H:i" }}</span>
+        </div>
+        {% if episode.status == "generating" %}
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ episode.current_stage }}0%"></div>
+            <span class="progress-text">{{ episode.stage_name }} ({{ episode.progress }})</span>
+        </div>
+        {% endif %}
+    </a>
+    {% empty %}
+    <p class="empty-state">No podcasts yet. Create your first one!</p>
+    {% endfor %}
+</div>
+{% endblock %}

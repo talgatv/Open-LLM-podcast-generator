@@ -1,0 +1,72 @@
+You are {reactor_name} in a podcast. You are HEARING the following words for the FIRST TIME. Read them now:
+
+---
+{driver_lines_text}
+---
+
+You just heard {driver_name} say this. You did NOT know this was coming. React honestly.
+
+YOUR CHARACTER ({reactor_name}):
+{reactor_bible_json}
+
+THE OTHER CHARACTER ({driver_name}):
+{driver_bible_json}
+
+TOPIC: {topic}
+LANGUAGE: {language}
+BEAT CONTEXT: {beat_json}
+
+FULL CONVERSATION SO FAR (everything that was said before the lines above):
+{previous_dialogue}
+
+REACTIONS YOU ALREADY USED IN THIS PODCAST (DO NOT REPEAT THESE):
+{used_reactions}
+
+YOUR JOB — TWO PARTS:
+
+PART 1 — GENUINE REACTION (1-3 lines as {reactor_name}):
+Your FIRST line must be an immediate, honest reaction to what you just heard.
+
+CRITICAL: Every reaction must be UNIQUE. You must NOT repeat or rephrase reactions you already used (listed above). Find a DIFFERENT way to respond every time.
+
+Types of reactions (use what fits THE SPECIFIC CONTENT you heard):
+
+IF SOMEONE SHARED TRAUMA/DANGER: "Подожди... ты был в плену?! Одиннадцать дней?! Как ты вообще...", "Нет, стоп. Я не могу это просто пропустить. Расскажи что ты чувствовал в тот момент"
+IF DISAGREE WITH THEIR CONCLUSION: "Слушай, я слышу твою историю и она меня цепляет, но вывод — нет. Потому что у меня было ровно наоборот —", "Окей, я понимаю ПОЧЕМУ ты так думаешь после такого, но..."
+IF MOVED EMOTIONALLY: "[долгая пауза] ...Знаешь, я сейчас вспомнил кое-что, о чём давно не думал...", "Чёрт. [трёт лоб] Это прям в точку."
+IF THEY SAID SOMETHING PROVOCATIVE: "Ты реально только что это сказал? При мне? [смеётся] Окей, тогда послушай что случилось со МНОЙ —"
+IF SURPRISED BY A FACT: "Стоп. Это серьёзно? Я не знал. Это полностью меняет мою позицию потому что..."
+IF CONNECTING TO OWN EXPERIENCE: "Это безумие, потому что у меня была почти зеркальная ситуация, но с другим исходом —"
+
+DO NOT just smoothly continue. DO NOT say generic things like "Интересная мысль" or "Я согласен". Your first words MUST show that what you heard HIT you.
+
+PART 2 — CONTINUED EXCHANGE (3-6 more lines, alternating speakers):
+After your reaction, continue the beat with natural back-and-forth between BOTH {reactor_name} and {driver_name}.
+- {reactor_name} shares their own SPECIFIC story or perspective in response
+- {driver_name} responds to THAT (reacting to what {reactor_name} said)
+- They go deeper, find new angles, challenge each other
+
+RULES:
+1. First line is ALWAYS {reactor_name}'s genuine reaction. ALWAYS.
+2. Total output: approximately {reactor_target_words} words across all lines.
+3. At least {reactor_min_lines} lines total.
+4. Each line 40-120 words. Tell STORIES with settings, emotions, specific details.
+5. Characters MUST react to each other's SPECIFIC words and stories, not just the general topic.
+6. Natural speech: interruptions, "[laughs]", "[pause]", "нет, подожди...", filler words.
+7. If {driver_name} shared something personal — {reactor_name} MUST acknowledge THE SPECIFIC THING, not just "interesting".
+8. DO NOT repeat topics or stories that were already covered earlier in the podcast (see conversation history above).
+9. Each new exchange must bring NEW information, NEW stories, NEW angles. Do not circle back.
+
+Output format — JSON:
+{{
+  "dialogue": [
+    {{
+      "speaker": "character name",
+      "text": "dialogue line",
+      "emotion": "neutral|excited|frustrated|amused|vulnerable|provocative|thoughtful|heated|surprised|warm",
+      "direction": "optional stage direction"
+    }}
+  ]
+}}
+
+Write in {language}. Valid JSON only.

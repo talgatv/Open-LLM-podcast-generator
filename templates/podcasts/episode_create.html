@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}New Podcast{% endblock %}
+
+{% block content %}
+<h1>Create New Podcast</h1>
+<form method="post" class="form">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="topic">Topic</label>
+        <textarea id="topic" name="topic" rows="3" placeholder="What should the podcast be about?" required></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Select Hosts (2-3)</label>
+        <div class="character-grid">
+            {% for character in characters %}
+            <label class="character-card">
+                <input type="checkbox" name="characters" value="{{ character.id }}">
+                <div class="card-content">
+                    <h3>{{ character.name }}</h3>
+                    <p class="bio">{{ character.bio }}</p>
+                    <span class="voice-badge">{{ character.tts_voice }}</span>
+                </div>
+            </label>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="target_length">Length</label>
+            <select id="target_length" name="target_length">
+                <option value="short">Short (3-5 min)</option>
+                <option value="medium" selected>Medium (10-15 min)</option>
+                <option value="long">Long (20-30 min)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="language">Language</label>
+            <input id="language" name="language" value="ru" placeholder="ru, en, etc.">
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Generate Podcast</button>
+</form>
+{% endblock %}
